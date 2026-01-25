@@ -4,10 +4,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FaApple, FaGoogle } from "react-icons/fa";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { toast } from "sonner";
 
 export default function Login() {
   const [agreeToTerms, setAgreeToTerms] = useState(false);
-  const { mutate, isError, isPending, isSuccess } = useLogin();
+  const { mutateAsync, isError, isPending, isSuccess } = useLogin();
   const navigate = useNavigate();
 
   const {
@@ -17,18 +18,29 @@ export default function Login() {
     formState: { errors },
   } = useForm<LoginPayload>();
 
-  const onSubmit: SubmitHandler<LoginPayload> = (data) => {
+  const onSubmit: SubmitHandler<LoginPayload> = async (data) => {
     console.log("form data", data);
-    mutate({
-      email: data.email,
-      password: data.password,
-    });
+
+  const result= await mutateAsync(
+      {
+        email: data.email,
+        password: data.password,
+      },
+      {
+        onSuccess: () => {
+          reset();
+
+          navigate("/dashboard");
+        },
+      },
+    );
 
     // Reset only on success
-    if (isSuccess) {
-      reset();
-      navigate("/home");
-    }
+    // if (isSuccess) {
+    //   reset();
+    //   navigate("/home");
+    // }
+    toast(result.data.message)
   };
 
   const ImageUrl = "/images/leaf.jpg";

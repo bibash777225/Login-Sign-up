@@ -1,4 +1,4 @@
-import Navbar from "@/components/Navbar";
+
 import Dashboard from "@/pages/partials/Dashboard";
 import { ErrorPage } from "@/pages/partials/error";
 import Login from "@/pages/partials/Login";
@@ -9,6 +9,10 @@ import { createBrowserRouter } from "react-router-dom";
 
 export const router = createBrowserRouter([
   {
+    path: "/",
+    errorElement: <ErrorPage />,
+  },
+  {
     path: "/login",
     element: <Login />,
   },
@@ -16,16 +20,12 @@ export const router = createBrowserRouter([
     path: "/register",
     element: <Register />,
   },
-  {
-    path: "/error",
-    errorElement: <ErrorPage />,
-  },
 
   // Protected Routes
   {
-    element: <ProtectedRoutes children={undefined} />, // wrapper
+    element: <ProtectedRoutes  />, // wrapper
     children: [
-      { path: "/home", element: <Navbar /> },
+      
       { path: "/dashboard", element: <Dashboard /> },
     ],
   },

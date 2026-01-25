@@ -1,10 +1,11 @@
 import { useRegister } from "@/hooks/useRegister";
 import type { RegisterPayload } from "@/types/auth.types";
-
+import { zodResolver } from "@hookform/resolvers/zod";
 import { FaApple, FaGoogle } from "react-icons/fa";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import {  registerSchema, type RegisterSchema } from "@/schemas/auth.schema";
 
 export default function Register() {
   const navigate=useNavigate()
@@ -15,7 +16,9 @@ export default function Register() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterPayload>();
+  } = useForm<RegisterPayload>({
+    resolver: zodResolver(registerSchema),
+  });
 
   const onsubmit: SubmitHandler<RegisterPayload> = async (data) => {
     console.log("Form data", data);
@@ -26,12 +29,14 @@ export default function Register() {
       email: data.email,
       password: data.password,
       
-    },{
-      onSuccess:()=>{
-        reset();
-        navigate("")
-      }
-    }
+    // },{
+    //  onSuccess:()=>{
+    //     reset();
+    //     navigate("")
+    //   }
+      
+     },
+ 
     );
    
   };
@@ -57,10 +62,7 @@ export default function Register() {
                 <input
                   type="text"
                   id="name"
-                  {...register("username", {
-                    required: "username is required",
-                    minLength: { value: 4, message: "minimum 4char required" },
-                  })}
+                  {...register("username")}
                   placeholder="Enter your name"
                   className="w-full border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none font-medium"
                 />
@@ -83,9 +85,7 @@ export default function Register() {
                   id="email"
                   type="email"
                   placeholder="Enter your email"
-                  {...register("email", {
-                    required: "Please Enter Your Email",
-                  })}
+                  {...register("email")}
                   className="w-full border rounded-md px-3 py-2 text-sm font-medium focus:ring-2 focus:ring-green-600 outline-none"
                 />
                 {errors.email && (
@@ -105,9 +105,7 @@ export default function Register() {
                   type="password"
                   id="password"
                   placeholder="Enter your password"
-                  {...register("password", {
-                    required: " please Enter your password",
-                  })}
+                  {...register("password")}
                   className="w-full border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none font-medium"
                 />
                 {errors.password && (
