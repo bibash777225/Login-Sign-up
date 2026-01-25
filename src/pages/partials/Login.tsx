@@ -21,26 +21,18 @@ export default function Login() {
   const onSubmit: SubmitHandler<LoginPayload> = async (data) => {
     console.log("form data", data);
 
-  const result= await mutateAsync(
-      {
+    try {
+      const result = await mutateAsync({
         email: data.email,
         password: data.password,
-      },
-      {
-        onSuccess: () => {
-          reset();
+      });
 
-          navigate("/dashboard");
-        },
-      },
-    );
-
-    // Reset only on success
-    // if (isSuccess) {
-    //   reset();
-    //   navigate("/home");
-    // }
-    toast(result.data.message)
+      toast(result.data.message);
+      reset();
+      navigate("/dashboard");
+    } catch (e) {
+      toast.error((e as Error).message);
+    }
   };
 
   const ImageUrl = "/images/leaf.jpg";
@@ -110,7 +102,7 @@ export default function Login() {
               {/* Remember Me */}
               <div className="flex items-center gap-2 text-xs text-gray-600 accent-green-700">
                 <input
-                id="check"
+                  id="check"
                   type="checkbox"
                   checked={agreeToTerms}
                   onChange={(e) => setAgreeToTerms(e.target.checked)}

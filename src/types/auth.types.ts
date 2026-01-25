@@ -15,6 +15,18 @@ export interface AuthResponse{
     user:{
         id:number;
         email:string;
-        name:string
+        username:string
     }
+}
+export interface IProfile {
+  status: number;
+  message: string;
+  data: IProfileData;
+}
+
+export interface IProfileData {
+  id: string;
+  username: string;
+  email: string;
+  roles: string;
 }
