@@ -4,11 +4,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FaApple, FaGoogle } from "react-icons/fa";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import {  registerSchema, type RegisterSchema } from "@/schemas/auth.schema";
+import { Link, useNavigate } from "react-router-dom";
+import { registerSchema } from "@/schemas/auth.schema";
+import { toast } from "sonner";
 
 export default function Register() {
-  const navigate=useNavigate()
+  const navigate = useNavigate();
+  // const{isshowing ,setIsShowing}=useState(true)
   const { mutateAsync, isPending, isError, isSuccess } = useRegister();
   const [agreeToTerms, setAgreeToTerms] = useState(false);
   const {
@@ -16,7 +18,7 @@ export default function Register() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterPayload>({
+  } = useForm({
     resolver: zodResolver(registerSchema),
   });
 
@@ -24,21 +26,23 @@ export default function Register() {
     console.log("Form data", data);
 
     // Submit the form
-    const result = await mutateAsync({
-      username: data.username,
-      email: data.email,
-      password: data.password,
-      
-    // },{
-    //  onSuccess:()=>{
-    //     reset();
-    //     navigate("")
-    //   }
-      
-     },
- 
-    );
-   
+    try {
+      const result = await mutateAsync({
+        username: data.username,
+        email: data.email,
+        password: data.password,
+      })
+      {
+       onSuccess:()=>{
+          reset();
+          navigate("/login")
+        }
+      toast(result.data.message);
+
+    }}
+     catch (e) {
+      toast.error((e as Error).message);
+    }
   };
 
   const ImageUrl = "/images/leaf.jpg";
@@ -56,7 +60,10 @@ export default function Register() {
             <div className="space-y-5">
               {/* Name */}
               <div>
-                <label htmlFor="name" className="block text-sm mb-1 font-medium text-gray-700 text-left">
+                <label
+                  htmlFor="name"
+                  className="block text-sm mb-1 font-medium text-gray-700 text-left"
+                >
                   Name
                 </label>
                 <input
@@ -98,7 +105,10 @@ export default function Register() {
 
               {/* Password */}
               <div>
-                <label htmlFor="password" className="block text-sm mb-1 font-medium text-gray-700 text-left">
+                <label
+                  htmlFor="password"
+                  className="block text-sm mb-1 font-medium text-gray-700 text-left"
+                >
                   Password
                 </label>
                 <input
@@ -114,6 +124,46 @@ export default function Register() {
                   </p>
                 )}
               </div>
+
+              {/* //confirmPassword */}
+              <div>
+                <label
+                  htmlFor="password"
+                  className="block text-sm mb-1 font-medium text-gray-700 text-left"
+                >
+                 Confirm Password
+                </label>
+                <input
+                  type="password"
+                  id="password"
+                  {...register("confirmPassword")}
+                  placeholder=" Re-Enter your password"
+                  className="w-full border rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-green-600 outline-none font-medium"
+                />
+                {errors.confirmPassword && (
+                  <p className="text-red-500 text-sm ">
+                    {errors.confirmPassword.message}
+                  </p>
+                )}
+              </div>
+              {/* <div>
+                <label className="block text-sm mb-1 font-medium text-gray-700">
+                  Confirm Password
+                </label> 
+
+                 <input
+                  type="password"
+                  {...register("confirmPassword")}
+                  placeholder="Re-enter password"
+                  className="w-full border rounded-md px-3 py-2"
+                />
+
+                {errors.confirmPassword && (
+                  <p className="text-red-500 text-sm">
+                    {errors.confirmPassword.message}
+                  </p>
+                )}
+              </div>  */}
 
               <div className="flex items-center gap-2 text-xs text-gray-600 accent-green-700">
                 <input
@@ -142,7 +192,7 @@ export default function Register() {
               {/* Signup Button */}
               <button
                 type="submit"
-                disabled={ isSubmitting || !agreeToTerms}
+                disabled={isSubmitting || !agreeToTerms}
                 className="w-full bg-green-700 text-white text-sm py-2.5 rounded-md hover:bg-green-800 transition disabled:bg-green-400 disabled:cursor-not-allowed"
               >
                 {isPending ? "waiting..." : "Signup"}
@@ -175,12 +225,14 @@ export default function Register() {
               </div>
 
               {/* Sign In */}
-              <p className="md-flex text-center  mt-10 font-medium text-gray-600">
-                Have an account?
-                <span className="ml-1 text-blue-600 cursor-pointer">
-                  Sign In
-                </span>
-              </p>
+              <Link to="/login">
+                <p className="md-flex text-center  mt-10 font-medium text-gray-600">
+                  Have an account?
+                  <span className="ml-1 text-blue-600 cursor-pointer">
+                    Sign In
+                  </span>
+                </p>
+              </Link>
             </div>
           </div>
 

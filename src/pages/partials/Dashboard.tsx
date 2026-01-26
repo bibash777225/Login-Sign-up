@@ -7,21 +7,21 @@ import { useGetMeApi } from "@/hooks/use-user";
 function Dashboard() {
   const { data, isLoading, isError, error } = useGetMeApi();
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-lg">Loading your profile...</div>
-      </div>
-    );
-  }
+  // if (isLoading) {
+  //   return (
+  //     <div className="min-h-screen flex items-center justify-center">
+  //       <div className="text-lg">Loading your profile...</div>
+  //     </div>
+  //   );
+  // }
 
-  if (isError) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-red-500">Error: {error?.message}</div>
-      </div>
-    );
-  }
+  // if (isError) {
+  //   return (
+  //     <div className="min-h-screen flex items-center justify-center">
+  //       <div className="text-red-500">Error: {error?.message}</div>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="p-8">

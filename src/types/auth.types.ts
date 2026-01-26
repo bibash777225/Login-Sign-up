@@ -18,6 +18,7 @@ export interface AuthResponse{
         username:string
     }
 }
+
 export interface IProfile {
   status: number;
   message: string;
