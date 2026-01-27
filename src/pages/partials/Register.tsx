@@ -31,15 +31,16 @@ export default function Register() {
         username: data.username,
         email: data.email,
         password: data.password,
-      })
+      });
       {
-       onSuccess:()=>{
+      
+         toast(result.data.message);
           reset();
           navigate("/login")
-        }
-      toast(result.data.message);
+        
 
-    }}
+    }
+  }
      catch (e) {
       toast.error((e as Error).message);
     }
@@ -49,10 +50,10 @@ export default function Register() {
 
   return (
     <form onSubmit={handleSubmit(onsubmit)}>
-      <div className="min-h-screen w-full flex items-center justify-center  p-4">
+      <div className="min-h-screen w-full flex items-center justify-center  p-2 sm:p-4 overflow-hidden">
         <div className="w-full max-w-4xl bg-white rounded-2xl flex overflow-hidden">
           {/* LEFT FORM */}
-          <div className="w-full lg:w-1/2 px-10 py-14">
+          <div className="w-full lg:w-1/2 px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14">
             <h2 className="text-2xl  text-left font-medium mb-8">
               Get Started Now
             </h2>
@@ -131,7 +132,7 @@ export default function Register() {
                   htmlFor="password"
                   className="block text-sm mb-1 font-medium text-gray-700 text-left"
                 >
-                 Confirm Password
+                  Confirm Password
                 </label>
                 <input
                   type="password"

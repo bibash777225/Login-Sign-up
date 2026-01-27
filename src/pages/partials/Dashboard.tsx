@@ -24,7 +24,12 @@ function Dashboard() {
   // }
 
   return (
-    <div className="p-8">
+      <div className="">
+        <h1>
+          <p>Hello</p>
+          <p className="text-left flex justify-self-start pt text-green-800 text-shadow-border font-extrabold "> {data?.data.username} </p>
+        </h1>
+    <div className=" items-center flex justify-center flex-col">
       <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
       <p className="text-green-600 mb-4">You have navigated successfully!</p>
 
@@ -46,6 +51,7 @@ function Dashboard() {
         </div>
       </div>
     </div>
+      </div>
   );
 }
 

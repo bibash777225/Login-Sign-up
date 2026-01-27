@@ -39,12 +39,13 @@ export default function Login() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-      <div className="min-h-screen w-full flex items-center justify-center p-4">
+     
+      <div className="min-h-screen w-full flex items-center justify-center p-2 sm:p-4 overflow-hidden">
         <div className="w-full max-w-4xl bg-white rounded-2xl flex overflow-hidden shadow-2xl">
-          {/* LEFT FORM */}
-          <div className="w-full lg:w-1/2 px-10 py-14">
+        
+          <div className="w-full lg:w-1/2 px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14">
             <div className="space-y-4">
-              <div>
+              <div className="text-left">
                 <h2 className="text-2xl text-left font-medium mb-2">
                   Welcome back!
                 </h2>
@@ -122,21 +123,19 @@ export default function Login() {
                 </Link>
               </div>
 
-              {/* Error/Success Messages */}
-              {isError && (
-                <div className="p-3 bg-red-50 border border-red-200 rounded-md">
+              {/*Error Success Messages*/}
+              <div className="h-20 p-3 bg-red-50 border border-red-200 rounded-md flex items-center justify-center">
+                {isError && (
                   <p className="text-red-700 text-sm text-center">
                     Login failed. Please check your credentials.
                   </p>
-                </div>
-              )}
-              {isSuccess && (
-                <div className="p-3 bg-green-50 border border-green-200 rounded-md">
+                )}
+                {isSuccess && (
                   <p className="text-green-700 text-sm text-center">
                     Login successful! Redirecting...
                   </p>
-                </div>
-              )}
+                )}
+              </div>
 
               {/* Login Button */}
               <button
@@ -190,7 +189,7 @@ export default function Login() {
             </div>
           </div>
 
-          {/* RIGHT IMAGE - IDENTICAL TO REGISTER */}
+          {/* RIGHT IMAGE */}
           <div className="hidden lg:block w-1/2 p-4">
             <img
               src={ImageUrl}
