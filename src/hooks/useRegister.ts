@@ -1,4 +1,5 @@
-import { registerUser } from "@/api/auth.api"
+
+import { registerUser } from "@/services/bikeService";
 import { useMutation } from "@tanstack/react-query"
 
 export const useRegister=()=>{

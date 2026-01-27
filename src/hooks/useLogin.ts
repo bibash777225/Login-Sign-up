@@ -1,4 +1,5 @@
-import { getSingleId, loginUser } from "@/api/auth.api";
+
+import { getSingleId, loginUser } from "@/services/bikeService";
 import { useMutation, useQuery } from "@tanstack/react-query";
 
 export const useLogin = () => {

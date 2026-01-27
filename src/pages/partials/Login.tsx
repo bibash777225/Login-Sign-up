@@ -39,16 +39,13 @@ export default function Login() {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
-     
       <div className="min-h-screen w-full flex items-center justify-center p-2 sm:p-4 overflow-hidden">
-        <div className="w-full max-w-4xl bg-white rounded-2xl flex overflow-hidden shadow-2xl">
-        
-          <div className="w-full lg:w-1/2 px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14">
+        <div className="w-full max-w-4xl h-150 lg:h-175 bg-white rounded-2xl flex overflow-hidden ">
+          {/* LEFT  */}
+          <div className="w-full lg:w-1/2 px-4 sm:px-6 lg:px-10 py-8 sm:py-12 lg:py-14 flex flex-col justify-center">
             <div className="space-y-4">
               <div className="text-left">
-                <h2 className="text-2xl text-left font-medium mb-2">
-                  Welcome back!
-                </h2>
+                <h2 className="text-2xl font-medium mb-2">Welcome back!</h2>
                 <p className="text-gray-600 text-sm">
                   Enter your Credentials to access your account
                 </p>
@@ -76,7 +73,7 @@ export default function Login() {
                 )}
               </div>
 
-              {/* Password */}
+              {/* Password  */}
               <div className="space-y-2">
                 <label
                   htmlFor="password"
@@ -108,7 +105,10 @@ export default function Login() {
                   checked={agreeToTerms}
                   onChange={(e) => setAgreeToTerms(e.target.checked)}
                 />
-                <label htmlFor="check" className="font-medium text-sm">
+                <label
+                  htmlFor="check"
+                  className="font-medium text-sm cursor-pointer"
+                >
                   Remember for 30 days
                 </label>
               </div>
@@ -123,17 +123,21 @@ export default function Login() {
                 </Link>
               </div>
 
-              {/*Error Success Messages*/}
-              <div className="h-20 p-3 bg-red-50 border border-red-200 rounded-md flex items-center justify-center">
+              {/* Error Success */}
+              <div className="h-20 p-3 rounded-md flex items-center justify-center bg-gray-50">
                 {isError && (
-                  <p className="text-red-700 text-sm text-center">
-                    Login failed. Please check your credentials.
-                  </p>
+                  <div className="bg-red-50 border border-red-200 p-3 rounded-md w-full text-center">
+                    <p className="text-red-700 text-sm">
+                      Login failed. Please check your credentials.
+                    </p>
+                  </div>
                 )}
                 {isSuccess && (
-                  <p className="text-green-700 text-sm text-center">
-                    Login successful! Redirecting...
-                  </p>
+                  <div className="bg-green-50 border border-green-200 p-3 rounded-md w-full text-center">
+                    <p className="text-green-700 text-sm">
+                      Login successful! Redirecting...
+                    </p>
+                  </div>
                 )}
               </div>
 
@@ -141,7 +145,7 @@ export default function Login() {
               <button
                 type="submit"
                 disabled={isPending || !agreeToTerms}
-                className="w-full bg-green-700 text-white text-sm py-2.5 rounded-md hover:bg-green-800 transition-all disabled:bg-green-400 disabled:cursor-not-allowed shadow-md"
+                className="w-full bg-green-700 text-white text-sm py-3 rounded-md hover:bg-green-800 transition-all disabled:bg-green-400 disabled:cursor-not-allowed shadow-md font-medium"
               >
                 {isPending ? "Logging in..." : "Login"}
               </button>
@@ -158,21 +162,21 @@ export default function Login() {
                 <button
                   type="button"
                   onClick={(e) => e.preventDefault()}
-                  className="flex-1 border rounded-md py-2.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 transition-colors"
+                  className="flex-1 border border-gray-300 rounded-md py-2.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 transition-colors disabled:opacity-50"
                   disabled={isPending}
                 >
-                  <FaGoogle />
-                  Google
+                  <FaGoogle className="text-lg" />
+                  <span>Google</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={(e) => e.preventDefault()}
-                  className="flex-1 border rounded-md py-2.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 transition-colors"
+                  className="flex-1 border border-gray-300 rounded-md py-2.5 flex items-center justify-center gap-2 text-sm hover:bg-gray-50 transition-colors disabled:opacity-50"
                   disabled={isPending}
                 >
-                  <FaApple />
-                  Apple
+                  <FaApple className="text-lg" />
+                  <span>Apple</span>
                 </button>
               </div>
 
@@ -181,7 +185,7 @@ export default function Login() {
                 Don't have an account?{" "}
                 <Link
                   to="/register"
-                  className="ml-1 text-blue-600 cursor-pointer hover:text-blue-500 font-medium"
+                  className="ml-1 text-blue-600 hover:text-blue-500 font-medium"
                 >
                   Sign Up
                 </Link>
@@ -189,7 +193,6 @@ export default function Login() {
             </div>
           </div>
 
-          {/* RIGHT IMAGE */}
           <div className="hidden lg:block w-1/2 p-4">
             <img
               src={ImageUrl}

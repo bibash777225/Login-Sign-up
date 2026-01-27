@@ -31,3 +31,8 @@ export interface IProfileData {
   email: string;
   roles: string;
 }
+export interface ILogout{
+    status:number,
+    message:string,
+    data:null
+}

@@ -1,82 +1,72 @@
-
- // or wherever you put this hook
-
+import { Button } from "@/components/ui/button";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { ROUTES } from "@/constants/routes";
 import { useGetMeApi } from "@/hooks/use-user";
-
+import { useLogoutApi } from "@/hooks/useLogout"; 
+import { useNavigate } from "react-router-dom"; 
+import { toast } from "sonner";
 
 function Dashboard() {
   const { data, isLoading, isError, error } = useGetMeApi();
 
-  // if (isLoading) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center">
-  //       <div className="text-lg">Loading your profile...</div>
-  //     </div>
-  //   );
-  // }
+  
+  const { mutateAsync: logout } = useLogoutApi();
+  const navigate = useNavigate();
 
-  // if (isError) {
-  //   return (
-  //     <div className="min-h-screen flex items-center justify-center">
-  //       <div className="text-red-500">Error: {error?.message}</div>
-  //     </div>
-  //   );
-  // }
 
+  const handleLogout = async () => {
+    try {
+      const res = await logout();
+      toast(res.data.message);
+      navigate(ROUTES.login);
+    } catch (err) {
+      toast.error("Logout failed");
+    }
+  };
+
+  
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-lg">Loading your profile...</div>
+      </div>
+    );
+  }
+
+  if (isError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-red-500">Error: {error?.message}</div>
+      </div>
+    );
+  }
+
+  
   return (
-      <div className="">
-        <h1>
-          <p>Hello</p>
-          <p className="text-left flex justify-self-start pt text-green-800 text-shadow-border font-extrabold "> {data?.data.username} </p>
-        </h1>
-    <div className=" items-center flex justify-center flex-col">
-      <h1 className="text-3xl font-bold mb-6">Dashboard</h1>
-      <p className="text-green-600 mb-4">You have navigated successfully!</p>
-
-      <div className="bg-white shadow rounded-lg p-6 max-w-md">
-        <h2 className="text-xl font-semibold mb-4">Profile Information</h2>
-        <div className="space-y-2">
-          <p>
-            <strong>User ID:</strong> {data?.data.id}
-          </p>
-          <p>
-            <strong>Username:</strong> {data?.data.username}
-          </p>
-          <p>
-            <strong>Email:</strong> {data?.data.email}
-          </p>
-          <p>
-            <strong>Role:</strong> {data?.data.roles}
+    <div className=" max-w-4xl mx-auto px-4 text-left">
+      <div className="fixed top-0 left-0 w-full h-16 bg-green-100 shadow-md flex items-center justify-between px-6 z-50">
+       {/* welcome */}
+        <div className="flex items-baseline gap-2">
+          <p className="text-lg font-extralight ">Welcome,</p>
+          <p className="text-2xl font-extrabold text-green-800">
+            {data?.data.username}
           </p>
         </div>
+
+        {/* logout */}
+        <Button
+          variant="destructive"
+          onClick={handleLogout}
+          className="px-6 py-2 hover:bg-red-200"
+        >
+          Logout
+        </Button>
+      
       </div>
-    </div>
-      </div>
+</div>
+   
   );
 }
 
+
 export default Dashboard;
-
-
-
-
-
-// // pages/Dashboard.tsx
-// import { useCurrentUser } from "@/hooks/useAuth";
-
-// export default function Dashboard() {
-//   const { data: user, isLoading } = useCurrentUser();
-
-//   if (isLoading) return <div>Loading...</div>;
-
-//   return (
-//     <div>
-//       <h1>Dashboard</h1>
-//       <p>User ID: {user?.data.user.id}</p>
-//       <p>Email: {user?.data.user.email}</p>
-//       <p>Name: {user?.data.user.name}</p>
-//     </div>
-//   );
-// }
-
-
